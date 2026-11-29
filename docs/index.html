@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StanagNetSim downloads</title>
+<style>
+:root{color-scheme:light dark}body{font:1rem/1.55 system-ui,sans-serif;margin:4rem auto;padding:0 1.25rem;max-width:48rem}h1{line-height:1.15}section{margin:2rem 0;padding-top:1rem;border-top:1px solid #888}p{white-space:pre-wrap}li{margin:.45rem 0}
+</style>
+<main><h1>StanagNetSim downloads</h1>
+<p>Open Server settings → About to update an installed Windows desktop app or a registered Linux Compose deployment.</p>
+<details><summary>Adopt managed updates on Linux</summary>
+<p>On a new installation, extract the Compose bundle into the deployment directory. On an existing source-built installation, keep the simulator running while registering it so its license node identity can be preserved. Keep the original project directory and project name. If you previously selected a name with <code>-p</code>, set <code>COMPOSE_PROJECT_NAME</code> in the existing <code>.env</code>.</p>
+<p>Extract the archive separately, copy its <code>updates/</code> directory into the existing project, and replace the simulator’s <code>build</code> section with the bundle’s <code>image</code> setting. Copy <code>STANAG_IMAGE_VERSION</code> into the existing <code>.env</code>. Check the project name, data volume, media mounts, networking and environment with <code>docker compose config</code>.</p>
+<p>From the deployment directory, run <code>sudo python3 updates/setup-host.py</code>, then <code>docker compose up -d --no-deps simulator</code>. The first recreation interrupts running channels.</p>
+</details>
+<section id="v0.1.0"><h2>v0.1.0</h2><time>2026-11-29</time><p>StanagNetSim 0.1.0 adds Server settings → About with release notes, manual checks, and optional automatic checks at startup and every six hours. Operators can confirm an update after reviewing how many running channels it will interrupt.
+
+Windows x64 verifies the installer and its ImpleoTV publisher, then reopens the desktop app. Registered Linux amd64 Compose installations update only the simulator and recover the previous image if the replacement fails its health or version check.
+
+The bundled media runtime uses GStreamer 1.28.9.</p><ul><li><a href="https://github.com/impleotv/stanag-net-sim-release/releases/download/v0.1.0/stanag-net-sim-compose-linux-amd64.tar.gz">Linux Compose bundle · amd64</a><p>For a manual upgrade, set the simulator image in your existing Compose project to <code>impleo/stanag-net-sim@sha256:253e32f35415fbec4a8fbbb32c7e609f1ed0a7d3b294252b815224e53dcb73dd</code>, then run <code>docker compose up -d --no-deps --no-build simulator</code>.</p></li></ul><a href="https://github.com/impleotv/stanag-net-sim-release/releases/tag/v0.1.0">GitHub release</a></section>
+</main></html>
