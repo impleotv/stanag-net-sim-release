@@ -1,20 +1,295 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StanagNetSim downloads</title>
-<style>
-:root{color-scheme:light dark}body{font:1rem/1.55 system-ui,sans-serif;margin:4rem auto;padding:0 1.25rem;max-width:48rem}h1{line-height:1.15}section{margin:2rem 0;padding-top:1rem;border-top:1px solid #888}p{white-space:pre-wrap}li{margin:.45rem 0}
-</style>
-<main><h1>StanagNetSim downloads</h1>
-<p>Open Server settings → About to update an installed Windows desktop app or a registered Linux Compose deployment.</p>
-<details><summary>Adopt managed updates on Linux</summary>
-<p>On a new installation, extract the Compose bundle into the deployment directory. On an existing source-built installation, keep the simulator running while registering it so its license node identity can be preserved. Keep the original project directory and project name. If you previously selected a name with <code>-p</code>, set <code>COMPOSE_PROJECT_NAME</code> in the existing <code>.env</code>.</p>
-<p>Extract the archive separately, copy its <code>updates/</code> directory into the existing project, and replace the simulator’s <code>build</code> section with the bundle’s <code>image</code> setting. Copy <code>STANAG_IMAGE_VERSION</code> into the existing <code>.env</code>. Check the project name, data volume, media mounts, networking and environment with <code>docker compose config</code>.</p>
-<p>From the deployment directory, run <code>sudo python3 updates/setup-host.py</code>, then <code>docker compose up -d --no-deps simulator</code>. The first recreation interrupts running channels.</p>
-</details>
-<section id="v0.1.3"><h2>v0.1.3</h2><time>2026-12-03</time><p>StanagNetSim 0.1.3 adds local and remote MCP control, SRT connection metrics in Diagnostics and MCP, and recurring transport faults for SRT and RTSP. WebRTC previews preserve source cadence and offer a configurable startup buffer. MPEG-TS timestamp restamping and wraparound controls have been updated, and the manual now includes illustrated filter examples and installation and reverse proxy guidance. The unlicensed demo now runs for five minutes.</p><ul><li><a href="https://github.com/impleotv/stanag-net-sim-release/releases/download/v0.1.3/stanag-net-sim-compose-linux-amd64.tar.gz">Linux Compose bundle · amd64</a><p>For a manual upgrade, set the simulator image in your existing Compose project to <code>impleo/stanag-net-sim@sha256:c8a5ff34eece0936dfd6f23c586be9e1fd9b6ab36835ca99cce31459c37b6b11</code>, then run <code>docker compose up -d --no-deps --no-build simulator</code>.</p></li></ul><a href="https://github.com/impleotv/stanag-net-sim-release/releases/tag/v0.1.3">GitHub release</a></section>
-<section id="v0.1.0"><h2>v0.1.0</h2><time>2026-11-29</time><p>StanagNetSim 0.1.0 adds Server settings → About with release notes, manual checks, and optional automatic checks at startup and every six hours. Operators can confirm an update after reviewing how many running channels it will interrupt.
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download the StanagNetSim Windows installer or Linux Docker Compose bundle.">
+  <title>StanagNetSim Downloads</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f4f7fb;
+      --surface: #fff;
+      --text: #142236;
+      --muted: #4d5d72;
+      --border: #d5dfeb;
+      --accent: #174c81;
+      --accent-hover: #113b66;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--text);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    h1, h2, h3 { line-height: 1.15; }
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4.75rem);
+      letter-spacing: -.065em;
+      overflow-wrap: anywhere;
+    }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.4rem); letter-spacing: -.035em; }
+    h3 { font-size: 1.25rem; }
+    p, li { overflow-wrap: anywhere; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:hover { color: var(--accent-hover); }
+    :focus-visible { outline: 3px solid #3779c0; outline-offset: 4px; }
+    code {
+      border-radius: .25rem;
+      background: #eaf0f7;
+      padding: .1em .25em;
+      overflow-wrap: anywhere;
+    }
+    time { font-variant-numeric: tabular-nums; }
+    details > summary { cursor: pointer; }
+
+    .container { width: min(69rem, 100% - 3rem); margin-inline: auto; }
+    .site-header { border-bottom: 1px solid var(--border); }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem 1.5rem;
+      padding-block: 1rem;
+    }
+    .brand { color: var(--text); font-weight: 750; text-decoration: none; }
+    .site-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+    .site-nav a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--surface), #eaf1fb);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(1.5rem, 6vw, 5rem);
+      padding-block: clamp(2.5rem, 7vw, 6.5rem);
+    }
+    .hero-copy p {
+      max-width: 49ch;
+      margin-block: 1rem 1.5rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .button {
+      display: inline-block;
+      max-width: 100%;
+      border: 1px solid var(--accent);
+      border-radius: .45rem;
+      padding: .55rem .85rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: .95rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--accent-hover); color: #fff; }
+    .button.secondary {
+      border-color: var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .button.secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .panel {
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: .8rem;
+      padding: clamp(1rem, 3vw, 1.6rem);
+      background: var(--surface);
+    }
+    .latest {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      gap: 1rem;
+      box-shadow: 0 14px 40px #162e5012;
+    }
+    .latest img { display: block; border-radius: .65rem; }
+    .latest h2 { color: var(--muted); font-size: .9rem; letter-spacing: 0; }
+    .latest-version { font-size: 1.9rem; font-weight: 750; }
+    .published { margin-bottom: .55rem; color: var(--muted); }
+
+    .section { margin-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .section > h2 { margin-bottom: 1.15rem; }
+    .platform-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .platform p, .install p { margin-top: .5rem; color: var(--muted); }
+    .package-list {
+      display: grid;
+      gap: .8rem;
+      list-style: none;
+      margin-top: 1.15rem;
+      padding: 0;
+    }
+    .package-list li { display: grid; justify-items: start; gap: .1rem; }
+    .package-version { color: var(--muted); font-size: .875rem; }
+    .install ol { padding-left: 1.35rem; margin-block: .6rem; }
+    .install li + li { margin-top: .35rem; }
+    .install details { margin-top: 1rem; }
+    .update-note { margin-top: 1rem; color: var(--muted); }
+
+    .release {
+      border: 1px solid var(--border);
+      border-radius: .6rem;
+      margin-bottom: .65rem;
+      background: var(--surface);
+      scroll-margin-top: 1rem;
+    }
+    .release > summary { padding: .75rem 1rem; }
+    .release > summary time { margin-left: .5rem; color: var(--muted); font-size: .9rem; }
+    .release-body { border-top: 1px solid var(--border); padding: 1rem; }
+    .release-notes { max-width: 80ch; white-space: pre-wrap; }
+    .archive-downloads { margin-block: .8rem; padding-left: 1.2rem; }
+    .archive-downloads li + li { margin-top: .6rem; }
+    .upgrade { margin-top: .2rem; color: var(--muted); font-size: .9rem; }
+    .upgrade p { margin-block: .35rem; }
+    .footer { padding-block: 1.25rem; border-top: 1px solid var(--border); font-size: .9rem; }
+
+    @media (max-width: 44rem) {
+      .hero-inner, .platform-grid { grid-template-columns: minmax(0, 1fr); }
+      .container { width: calc(100% - 2rem); }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">ImpleoTV</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#downloads">Downloads</a>
+        <a href="#install">Install</a>
+        <a href="#versions">Versions</a>
+        <a href="https://github.com/impleotv/stanag-net-sim-release/releases">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 id="page-title">StanagNetSim</h1>
+          <p>Simulate network faults and inspect live media streams. Download the Windows desktop app or deploy the server with Docker Compose on Linux.</p>
+          <div class="hero-actions">
+            <a class="button" href="#downloads">Download StanagNetSim</a>
+            <a class="button secondary" href="#install">Installation instructions</a>
+          </div>
+        </div>
+        <aside class="panel latest" aria-labelledby="latest-title">
+          <img src="data:image/png;base64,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" alt="" width="56" height="56">
+          <div>
+            <h2 id="latest-title">Latest stable release</h2>
+            <p class="latest-version">v0.1.3</p>
+       <p class="published">Published <time datetime="2026-12-03">2026-12-03</time></p>
+       <a href="#v0.1.3">Read release notes</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" id="downloads" aria-labelledby="downloads-title">
+        <h2 id="downloads-title">Latest downloads</h2>
+        <div class="platform-grid">
+          <article class="panel platform">
+            <h3>Windows desktop</h3>
+            <p>Signed setup executable for Windows x64.</p>
+            <ul class="package-list"><li>
+      <a class="button download" href="https://github.com/impleotv/stanag-net-sim-release/releases/download/v0.1.0/stanag-net-sim-win-amd64-installer.exe">Windows x64 installer</a>
+      <span class="package-version">v0.1.0 <span aria-hidden="true">·</span> <time datetime="2026-11-29">2026-11-29</time></span>
+    </li></ul>
+          </article>
+          <article class="panel platform">
+            <h3>Linux server</h3>
+            <p>Deployment bundle for Docker Compose.</p>
+            <ul class="package-list"><li>
+      <a class="button download" href="https://github.com/impleotv/stanag-net-sim-release/releases/download/v0.1.3/stanag-net-sim-compose-linux-amd64.tar.gz">Linux Compose bundle · AMD64</a>
+      <span class="package-version">v0.1.3 <span aria-hidden="true">·</span> <time datetime="2026-12-03">2026-12-03</time></span>
+    </li></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="install" aria-labelledby="install-title">
+        <h2 id="install-title">Installation instructions</h2>
+        <div class="platform-grid">
+          <article class="panel install">
+            <h3>Windows desktop</h3>
+            <ol>
+              <li>Download and run the Windows x64 installer.</li>
+              <li>Follow the setup prompts and open StanagNetSim from the Start menu.</li>
+            </ol>
+            <p>Close StanagNetSim before running the installer for a manual upgrade.</p>
+          </article>
+          <article class="panel install">
+            <h3>Linux with Docker Compose</h3>
+            <ol>
+              <li>Extract the bundle for your host architecture into the deployment directory.</li>
+              <li>Run <code>sudo python3 updates/setup-host.py</code> from that directory to register managed updates.</li>
+              <li>Start the deployment with <code>docker compose up -d</code>.</li>
+            </ol>
+            <details>
+              <summary>Adopt managed updates on an existing deployment</summary>
+              <p>Keep the simulator running while registering it so its license node identity can be preserved. Keep the original project directory and project name. If you previously selected a name with <code>-p</code>, set <code>COMPOSE_PROJECT_NAME</code> in the existing <code>.env</code>.</p>
+              <p>Extract the archive separately, copy its <code>updates/</code> directory into the existing project, and replace the simulator’s <code>build</code> section with the bundle’s <code>image</code> setting. Copy <code>STANAG_IMAGE_VERSION</code> into the existing <code>.env</code>. Check the project name, data volume, media mounts, networking and environment with <code>docker compose config</code>.</p>
+              <p>From the deployment directory, run <code>sudo python3 updates/setup-host.py</code>, then <code>docker compose up -d --no-deps simulator</code>. The first recreation interrupts running channels.</p>
+            </details>
+          </article>
+        </div>
+        <p class="update-note">Open <strong>Server settings → About</strong> to update the Windows app or a registered Linux deployment.</p>
+      </section>
+
+      <section class="section" id="versions" aria-labelledby="versions-title">
+        <h2 id="versions-title">Release history</h2>
+        <details id="v0.1.3" class="release" open>
+      <summary><strong>v0.1.3</strong> <time datetime="2026-12-03">2026-12-03</time></summary>
+      <div class="release-body">
+        <p class="release-notes">StanagNetSim 0.1.3 adds local and remote MCP control, SRT connection metrics in Diagnostics and MCP, and recurring transport faults for SRT and RTSP. WebRTC previews preserve source cadence and offer a configurable startup buffer. MPEG-TS timestamp restamping and wraparound controls have been updated, and the manual now includes illustrated filter examples and installation and reverse proxy guidance. The unlicensed demo now runs for five minutes.</p>
+        <ul class="archive-downloads"><li>
+      <a href="https://github.com/impleotv/stanag-net-sim-release/releases/download/v0.1.3/stanag-net-sim-compose-linux-amd64.tar.gz">Linux Compose bundle · AMD64</a>
+      <details class="upgrade">
+        <summary>Manual upgrade</summary>
+        <p>Set the simulator image in your existing Compose project to <code>impleo/stanag-net-sim@sha256:c8a5ff34eece0936dfd6f23c586be9e1fd9b6ab36835ca99cce31459c37b6b11</code>, then run <code>docker compose up -d --no-deps --no-build simulator</code>.</p>
+      </details>
+    </li></ul>
+        <a href="https://github.com/impleotv/stanag-net-sim-release/releases/tag/v0.1.3">View v0.1.3 on GitHub</a>
+      </div>
+    </details>
+<details id="v0.1.0" class="release">
+      <summary><strong>v0.1.0</strong> <time datetime="2026-11-29">2026-11-29</time></summary>
+      <div class="release-body">
+        <p class="release-notes">StanagNetSim 0.1.0 adds Server settings → About with release notes, manual checks, and optional automatic checks at startup and every six hours. Operators can confirm an update after reviewing how many running channels it will interrupt.
 
 Windows x64 verifies the installer and its ImpleoTV publisher, then reopens the desktop app. Registered Linux amd64 Compose installations update only the simulator and recover the previous image if the replacement fails its health or version check.
 
-The bundled media runtime uses GStreamer 1.28.9.</p><ul><li><a href="https://github.com/impleotv/stanag-net-sim-release/releases/download/v0.1.0/stanag-net-sim-compose-linux-amd64.tar.gz">Linux Compose bundle · amd64</a><p>For a manual upgrade, set the simulator image in your existing Compose project to <code>impleo/stanag-net-sim@sha256:253e32f35415fbec4a8fbbb32c7e609f1ed0a7d3b294252b815224e53dcb73dd</code>, then run <code>docker compose up -d --no-deps --no-build simulator</code>.</p></li><li><a href="https://github.com/impleotv/stanag-net-sim-release/releases/download/v0.1.0/stanag-net-sim-win-amd64-installer.exe">Windows x64 installer</a><p>Close StanagNetSim and run the signed installer over the existing installation.</p></li></ul><a href="https://github.com/impleotv/stanag-net-sim-release/releases/tag/v0.1.0">GitHub release</a></section>
-</main></html>
+The bundled media runtime uses GStreamer 1.28.9.</p>
+        <ul class="archive-downloads"><li>
+      <a href="https://github.com/impleotv/stanag-net-sim-release/releases/download/v0.1.0/stanag-net-sim-compose-linux-amd64.tar.gz">Linux Compose bundle · AMD64</a>
+      <details class="upgrade">
+        <summary>Manual upgrade</summary>
+        <p>Set the simulator image in your existing Compose project to <code>impleo/stanag-net-sim@sha256:253e32f35415fbec4a8fbbb32c7e609f1ed0a7d3b294252b815224e53dcb73dd</code>, then run <code>docker compose up -d --no-deps --no-build simulator</code>.</p>
+      </details>
+    </li>
+<li>
+      <a href="https://github.com/impleotv/stanag-net-sim-release/releases/download/v0.1.0/stanag-net-sim-win-amd64-installer.exe">Windows x64 installer</a>
+    </li></ul>
+        <a href="https://github.com/impleotv/stanag-net-sim-release/releases/tag/v0.1.0">View v0.1.0 on GitHub</a>
+      </div>
+    </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><a href="https://github.com/impleotv/stanag-net-sim-release/releases">All releases on GitHub</a></div>
+  </footer>
+</body>
+</html>
